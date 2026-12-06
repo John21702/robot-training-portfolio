@@ -26,25 +26,58 @@ Robot competition hardware portfolio — Sesame 8-DOF quadruped (四足机器狗
 
 | 目录 | 内容 |
 |---|---|
-| `photos/` | 装配、焊接、布线、整机成品照片 |
-| `docs/` | 接线与焊接记录、结构件变更说明 |
+| `photos/` | 装配、焊接、布线、整机照片、接线总图 |
+| `docs/` | 接线与焊接记录 |
 | `tests/` | 关节角度、尺寸、质量、供电等测量记录 |
-| `reports/` | 故障复盘、实验记录 |
-| `data/` | 原始 CSV / 串口日志索引 |
+| `reports/` | 故障复盘 |
+| `data/` | 原始数据索引 |
 | `scripts/` | 个人训练与数据分析脚本（已有） |
 
 ## Evidence index
 
-- 焊接 / 装配工作台：`photos/assembly_welding_workbench.jpg`
-- 整机接线布线特写：`photos/robot_wiring_closeup.jpg`
-- 接线与焊接记录：`docs/wiring_solder_record.md`
-- 关节与整机测量：`tests/joint_measurements.md`
-- 故障复盘：`reports/issue_review.md`
-- 演示视频：外部存储链接，待补（视频体积大，不入库）
+| 证据 | 文件 | 状态 |
+|---|---|---|
+| 焊接 / 装配工作台照片 | `photos/assembly_welding_workbench.jpg` | 已提交 |
+| 整机接线布线特写 | `photos/robot_wiring_closeup.jpg` | 已提交 |
+| 中心接线总图（团队仓 hardware/接线图 v1.0） | `photos/wiring_diagram_sea_v0.4.jpg` | 已提交 |
+| 接线与焊接记录（含 8 路通道表、I2C/I2S、电源分配） | `docs/wiring_solder_record.md` | 已提交 |
+| 关节与整机测量、供电实测 | `tests/joint_measurements.md` | 已提交（零位待标定） |
+| 故障复盘：11A 峰值击穿 5A 降压 | `reports/issue_review.md` | 已提交 |
+| 结构件 CAD | 团队仓 `cad/`（见下） | 只放链接 |
+| 演示视频 | 外部存储，未上传 | 待补 |
+
+### 结构件与 CAD
+
+CAD 文件按团队约定留在团队仓，不在个人仓复制：
+- 团队仓 CAD 目录：https://github.com/AAC927/SEA
+- 我对结构件的改动：3D 打印件按手册 v0.4 装配关系修改（机架 / 底盖 / 上壳 / 8 件腿件的干涉与孔位微调），打印件共 11 件。
+
+### 手册依据
+
+- `SEA v0.4 逐页拼装手册 v1.1`（40 页，团队仓装配说明目录）
+- 接线依据：第 21 页电源分配、第 22 页 I2C、第 23 页 I2S、第 24 页舵机通道
+- 验收依据：第 38–39 页分项检查与装配验收表
+
+## 关键结论（W3）
+
+- 8 路舵机通道与固件标签一致：左前 CH0/CH1、右前 CH2/CH3、右后 CH4/CH5、左后 CH6/CH7。
+- 整机峰值电流 11A，超过 5V/5A 降压模块额定 2.2 倍，母线掉到 3.0V，舵机存在欠压风险。
+- 8 关节零位标定未完成（固件要求 8 个实测校准 + IMU 水平零位 + 传感器自检健康才 arm）。
+- 已如实记录未完成项，不补造数据。
 
 ## AI tool usage
 
-- 工具：待补
-- 解决的问题：待补
-- 采纳的建议：待补
-- 本人核实方式：待补
+- 工具：豆包（网页版对话）
+- 解决的问题：
+  1. Win8.1 32 位环境下 Git / GitHub 提交推送流程不熟（git status / add / commit / push 及报错排查）
+  2. MAX98357A 功放无声排查（RTTTL 方案否决，改用官方 PlayAACFromPROGMEM 示例才出声）
+  3. SSD1306 OLED 与 ESP8266 的 I2C 测试程序与接线方案
+  4. 个人仓库证据目录结构与接线 / 测量 / 复盘文档模板
+- 采纳的建议：
+  - I2S 引脚按库固定值 LRC=GPIO2、BCLK=GPIO15、DIN=GPIO3
+  - 仓库分 `photos/docs/tests/reports/data` 目录，视频不入库只放链接
+  - 手册要求"失败片段也保留""不补造数据"，按此如实标注未完成项
+- 本人核实方式：
+  - 所有 Git 命令均为本人在 Git Bash 中逐条执行，结果用 `git status`、`git log --oneline` 亲自核对
+  - 接线全部对照接线总图与拼装手册第 21–24 页，并逐根用万用表通断档确认
+  - 文档中的电压 / 电流 / 通道数据均为我本人实测或手册明文，未测项标注"待测"，不采用 AI 推测值
