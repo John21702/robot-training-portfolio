@@ -8,6 +8,9 @@ Robot competition hardware portfolio — Sesame 8-DOF quadruped (四足机器狗
 - My pull requests:
   - #1 ESP8266 + PCA9685 single-servo unit test
   - #2 ESP32 SSD1306 OLED + INMP441 microphone unit test
+  - #7 W3 wiring check, assembly acceptance and power measurement — https://github.com/AAC927/SEA/pull/7
+- My issues:
+  - #8 整机峰值 11A 超出 5V/5A 降压额定，母线跌至 3.0V — https://github.com/AAC927/SEA/issues/8
 - Upstream baseline: https://github.com/dorianborian/sesame-robot
 
 ## Role and my own work
@@ -43,6 +46,8 @@ Robot competition hardware portfolio — Sesame 8-DOF quadruped (四足机器狗
 | 接线与焊接记录（含 8 路通道表、I2C/I2S、电源分配） | `docs/wiring_solder_record.md` | 已提交 |
 | 关节与整机测量、供电实测 | `tests/joint_measurements.md` | 已提交（零位待标定） |
 | 故障复盘：11A 峰值击穿 5A 降压 | `reports/issue_review.md` | 已提交 |
+| 结构件变更说明（改动机架/底盖/上壳，腿件未改） | `docs/assembly_change_notes.md` | 已提交 |
+| 打印件清单与装配记录（11 件） | `docs/print_log.md` | 已提交 |
 | 结构件 CAD | 团队仓 `cad/`（见下） | 只放链接 |
 | 演示视频 | 外部存储，未上传 | 待补 |
 
