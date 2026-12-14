@@ -49,7 +49,12 @@ Robot competition hardware portfolio — Sesame 8-DOF quadruped (四足机器狗
 | 结构件变更说明（改动机架/底盖/上壳，腿件未改） | `docs/assembly_change_notes.md` | 已提交 |
 | 打印件清单与装配记录（11 件） | `docs/print_log.md` | 已提交 |
 | 结构件 CAD | 团队仓 `cad/`（见下） | 只放链接 |
-| 演示视频 | 外部存储，未上传 | 待补 |
+| 演示视频（扬声器测试 + 整机通电自检） | https://b23.tv/XNZ4j5Y （Bilibili，外部链接，不进仓库） | 已上传 |
+| 视频证据说明（测试条件 / 安全措施 / 覆盖范围 / 局限） | `docs/evidence_video.md` | 已提交 |
+| W4 八关节零位与行程标定记录 | `tests/servo_calibration_record.md` | 模板已提交，数据待填 |
+| W4 个人成果卡（C2） | `reports/W4_weekly_card.md` | 已提交 |
+| 八路标定入口（固件自带功能，非本人编写） | 控制台 v1.1「八路实测标定」页面 | 团队仓 `docs/10-固件与控制台/` |
+| 固件基线归档 `SEA_FULL_S3_v1.1.0` | 团队仓 `firmware/releases/v1.1.0/` | 只放链接（含 SHA-256） |
 
 ### 结构件与 CAD
 
