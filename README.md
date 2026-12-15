@@ -53,6 +53,8 @@ Robot competition hardware portfolio — Sesame 8-DOF quadruped (四足机器狗
 | 视频证据说明（测试条件 / 安全措施 / 覆盖范围 / 局限） | `docs/evidence_video.md` | 已提交 |
 | W4 八关节零位与行程标定记录 | `tests/servo_calibration_record.md` | 模板已提交，数据待填 |
 | W4 个人成果卡（C2） | `reports/W4_weekly_card.md` | 已提交 |
+| W4 舵机 PWM 软启动 + 角度限幅（岗位交叉学习，本人自研，非团队固件） | `tests/softstart_pwm/servo_softstart_test.ino` | 已提交 |
+| W4 软启动 / 硬跳对照测试记录（含原始串口日志） | `tests/softstart_pwm/softstart_test_record.md` | 模板已提交，对照数据待填 |
 | 八路标定入口（固件自带功能，非本人编写） | 控制台 v1.1「八路实测标定」页面 | 团队仓 `docs/10-固件与控制台/` |
 | 固件基线归档 `SEA_FULL_S3_v1.1.0` | 团队仓 `firmware/releases/v1.1.0/` | 只放链接（含 SHA-256） |
 
@@ -91,3 +93,5 @@ CAD 文件按团队约定留在团队仓，不在个人仓复制：
   - 所有 Git 命令均为本人在 Git Bash 中逐条执行，结果用 `git status`、`git log --oneline` 亲自核对
   - 接线全部对照接线总图与拼装手册第 21–24 页，并逐根用万用表通断档确认
   - 文档中的电压 / 电流 / 通道数据均为我本人实测或手册明文，未测项标注"待测"，不采用 AI 推测值
+
+> （注：部分内容由豆包 AI 生成）
